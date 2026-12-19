@@ -24,7 +24,7 @@ What stays with the owner: NEC interpretations (Escalation Rule 1), Stable Modul
    - What must NOT change (the guardrail numbers: E-101, panel totals, other methods).
    - For a ruling-dependent issue, the expected values wait for the ruling.
 2. **Reproduce first.** Drive the steps on `main`; screenshot the wrong value (`before-*.png`). Not reproducible → stop, report what you saw, don't fix.
-3. **Fix** with unit tests (existing protocol). The code gates run as usual.
+3. **Fix** with unit tests (existing protocol). First search `docs/MISTAKE_LEDGER.md` for the files and functions you will change (`grep -n`): a row there is a past mistake in that code, and a fix that contradicts one stops at Escalation Rule 2. The code gates run as usual.
 4. **Acceptance pass.** Drive the same steps on the branch. Record `step | expected | observed | screenshot` for every value, plus the guardrails. Any mismatch → fix or stop; never edit the expected value to match the app without saying why in the PR (a wrong hand calc is a finding too).
    - Touches a packet page → also run `.claude/skills/packet-verification/` (generate, read the pages, save the fixture, mirror to Obsidian).
 5. **Independent verifier.** Spawn a fresh subagent with ONLY: the issue's Acceptance section, the app URL, the QA-account rule, and this return format — no diff, no reasoning of yours:
