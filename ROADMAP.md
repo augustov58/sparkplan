@@ -1,6 +1,6 @@
 # SparkPlan - Roadmap
 
-**Last Updated:** 2026-10-13
+**Last Updated:** 2026-12-19
 
 ## Current Phase: 3.14 (PE-review NEC correctness + cron storage fix) - ✅ COMPLETE 2026-09-27
 
@@ -16,7 +16,7 @@
 
 ## Phase 3.14: PE-review NEC correctness + cron storage fix - ✅ COMPLETE 2026-09-27
 
-Five PRs (2026-07-09 → 2026-09-27). Four came out of PE review of packet output and fix NEC correctness: the math or citations were wrong on documents that get stamped. The fifth fixed a database-storage problem that would have made the DB read-only. Each NEC fix has a Mistake Ledger row in CLAUDE.md and a write-up in `docs/solutions/`.
+Five PRs (2026-07-09 → 2026-09-27). Four came out of PE review of packet output and fix NEC correctness: the math or citations were wrong on documents that get stamped. The fifth fixed a database-storage problem that would have made the DB read-only. Each NEC fix has a row in the Mistake Ledger (`docs/MISTAKE_LEDGER.md`) and a write-up in `docs/solutions/`.
 
 | PR | Status | What it shipped |
 |---|---|---|

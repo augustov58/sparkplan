@@ -31,7 +31,7 @@ Then:
 1. Add a one-line entry to `docs/solutions/INDEX.md` (`- [title](file.md) — rule`).
 2. If the rule contradicts CLAUDE.md or a skill, fix that source doc in the same
    commit — never leave two sources of truth disagreeing. If it generalizes, add a
-   row to CLAUDE.md's Mistake Ledger.
+   row to the Mistake Ledger (`docs/MISTAKE_LEDGER.md`).
 
 ## When to fire (self-audit at the end of hard tasks)
 
