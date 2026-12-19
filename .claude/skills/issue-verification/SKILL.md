@@ -1,13 +1,13 @@
 ---
 name: issue-verification
-description: The agent-run acceptance loop for every issue SparkPlan tackles — write expected values before the fix, reproduce in the UI, fix, drive the real app as the user would, get an independent verifier pass, leave a Playwright regression spec, and put the evidence in the PR. Use when filing an issue, before starting work on one, and before opening its PR. Replaces owner review of behavior; the owner still rules on NEC and approves push/merge.
+description: The agent-run acceptance loop for every issue SparkPlan tackles, bug or feature — write expected values before the fix, reproduce in the UI, fix, drive the real app as the user would, get an independent verifier pass, leave a Playwright regression spec, and put the evidence in the PR. Use when filing an issue, before starting work on one, and before opening its PR. Replaces owner review of behavior; the owner still rules on NEC, approves a feature's expected behavior, and approves push/merge.
 ---
 
 # Issue Verification (agent-run UI acceptance)
 
 Owner decision 2026-11-08: Augusto does not review fixes by hand. Every issue is verified by driving the real app the way he would, against numbers written down **before** the fix. This runs **in addition to** build / `npm test` / `tsc`. The PR hook (`.claude/hooks/require-ui-verification.py`) blocks `gh pr create` without the evidence.
 
-What stays with the owner: NEC interpretations (Escalation Rule 1), Stable Module changes (Rule 2), and approval to push and merge.
+What stays with the owner: NEC interpretations (Escalation Rule 1), Stable Module changes (Rule 2), a feature's Acceptance section (step 1), and approval to push and merge.
 
 ## Environment
 
@@ -23,7 +23,8 @@ What stays with the owner: NEC interpretations (Escalation Rule 1), Stable Modul
    - Every expected value with units (`E-102 total 30.08 kVA`, `wizard 125 A`), **computed by hand from the NEC math in the issue**, not read from the app or the code under change. Show the arithmetic in one line each.
    - What must NOT change (the guardrail numbers: E-101, panel totals, other methods).
    - For a ruling-dependent issue, the expected values wait for the ruling.
-2. **Reproduce first.** Drive the steps on `main`; screenshot the wrong value (`before-*.png`). Not reproducible → stop, report what you saw, don't fix.
+   - For a **feature** (new behavior, not a defect), the expected behavior is the owner's product decision, not NEC math: what appears, when, what it says and does. The owner approves the Acceptance section before any code; the verifier checks only what it says.
+2. **Reproduce first.** Drive the steps on `main`; screenshot the wrong value (`before-*.png`). Not reproducible → stop, report what you saw, don't fix. For a feature, the reproduction is the behavior's absence on `main`: screenshot it, and the step 6 spec must fail there (#222).
 3. **Fix** with unit tests (existing protocol). First search `docs/MISTAKE_LEDGER.md` for the files and functions you will change (`grep -n`): a row there is a past mistake in that code, and a fix that contradicts one stops at Escalation Rule 2. The code gates run as usual.
 4. **Acceptance pass.** Drive the same steps on the branch. Record `step | expected | observed | screenshot` for every value, plus the guardrails. Any mismatch → fix or stop; never edit the expected value to match the app without saying why in the PR (a wrong hand calc is a finding too).
    - Touches a packet page → also run `.claude/skills/packet-verification/` (generate, read the pages, save the fixture, mirror to Obsidian).
@@ -47,7 +48,8 @@ What stays with the owner: NEC interpretations (Escalation Rule 1), Stable Modul
    ```
    Send the before/after screenshots to the owner (SendUserFile) and mirror them with the fixtures. No prod row IDs or settings values in the public PR.
    A PR with no UI-visible change keeps the heading with `N/A — no UI change: <reason>` (docs, CI, a refactor proven by unit tests).
-8. **Owner:** says merge (or not). Nothing else is asked of him unless the loop hit an NEC question or a Stable Module.
+   A code change pushed after the PR opens (review fixes, a rebase that changes behavior) reruns steps 4–6 and updates the table, so it describes the commit that merges.
+8. **Owner:** says merge (or not). Nothing else is asked of him unless the loop hit an NEC question, a Stable Module, or a feature's Acceptance section (step 1).
 
 ## Traps
 
