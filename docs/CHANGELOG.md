@@ -4,6 +4,12 @@ All notable changes to SparkPlan.
 
 ---
 
+## 2026-12-25: Aluminum EGC sizes above 3,000 A follow Table 250.122
+
+- Aluminum equipment grounding conductors are now 750 kcmil at 4,000 A and 1,250 kcmil at 5,000 A and 6,000 A. They were 800, 1,200 and 1,200 kcmil. Copper sizes and every rating of 3,000 A or less are unchanged.
+
+---
+
 ## 2026-11-25: The Copilot checks panel capacity against the full bus rating (#349)
 
 - Asking the Copilot whether a panel can take more load now compares the panel's design load (the same one Inspector Mode uses) with its bus rating, per NEC 408.30. It no longer calls 80 % of the bus an NEC limit, so a panel at 59 A of 200 A reads 29.6 %, not 37 %.
